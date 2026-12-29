@@ -40,3 +40,13 @@
 | `art/hair0.png`、`top0.png`、`bottom0.png`、`shoes0.png` | 每组编号 0–3，透明画布 360 × 932，所有部位共用原点。 |
 | `art/cover0.png` 至 `cover8.png` | 9 张方形唱片封面。 |
 | `works/` | `w1.jpg` 至 `w9.jpg` 为海报。`poster1.jpg` 至 `poster3.jpg` 和 `feedposter.jpg` 对应 `mv1.mp4` 至 `mv3.mp4` 和 `feed1.mp4`。作品说明由 `shop.js` 的 `library` 管理。 |
+
+## 备份与恢复完整版
+
+完整版的 `art/`、`works/` 和音视频文件不进这个公开仓库（见 `.gitignore`），所以只靠仓库无法恢复线上版。请在仓库之外单独备份一份完整版目录，至少包含：
+
+1. `art/` 与 `works/` 的全部素材，以及把 `window.demoMode` 设为 `false` 的那份 `demo.js`。
+2. 线上部署平台的设置截图或导出记录（站点名、发布目录、自定义域名）。
+3. 原始图片、视频工程文件和简历等个人资料的原件。
+
+恢复时，把备份素材放回项目根目录，确认 `demoMode` 为 `false`，本地用 `python -m http.server 8000 --bind 127.0.0.1` 检查一遍，再重新部署。
