@@ -1,14 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#ffdfed" />
-  <title>Portfolio • Peach Boutique</title>
-  <meta
-    name="description"
-    content="个人作品集。逛千禧年像素换装小店，看拼贴海报、短视频和信息流口播。"
-  />
-  <link rel="stylesheet" href="shop.css" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffdfed" />
+    <title>Portfolio • Peach Boutique</title>
+    <meta
+      name="description"
+      content="个人作品集。逛千禧年像素换装小店，看拼贴海报、短视频和信息流口播。"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Portfolio • Peach Boutique" />
+    <meta
+      property="og:description"
+      content="个人作品集。逛千禧年像素换装小店，看拼贴海报、短视频和信息流口播。"
+    />
+    <meta property="og:url" content="https://peach-boutique.netlify.app/" />
+    <meta property="og:image" content="https://peach-boutique.netlify.app/art/shop.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="shop.css" />
+  </head>
+  <body>
   <main id="game" aria-label="Peach Boutique">
     <div id="room" class="scene" aria-label="Dressing room" hidden>
       <template class="scene-art"
@@ -63,7 +76,8 @@
     </div>
     <div id="content"></div>
   </dialog>
-  <script src="logic.js"></script>
-  <script src="demo.js"></script>
-  <script src="shop.js"></script>
+    <script src="logic.js"></script>
+    <script src="demo.js"></script>
+    <script src="shop.js"></script>
+  </body>
 </html>
