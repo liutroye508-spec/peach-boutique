@@ -1,4 +1,4 @@
-# Peach Boutique · 像素换装作品集
+# Peach Boutique｜Y2K 个人作品集
 
 [打开完整作品集 ↗](https://peach-boutique.netlify.app/)
 

@@ -1328,16 +1328,16 @@ label:focus-within #choose {
   justify-content: center;
 }
 .demo .scene::before {
-  content: "Peach Boutique  /  Interaction demo";
+  content: "Peach Boutique  /  Y2K Portfolio Demo";
   font: bold clamp(12px, 3.3cqh, 27px) Georgia;
   margin-bottom: 1cqh;
 }
-.demo .scene .hit {
+.demo .scene .hit, .demo .scene #radio {
   display: none;
 }
 .demo
   .scene
-  :is(#shop-portfolio, #bell, #left, #right, #heart, #cam, #clothes, #computer, #shelf, #out) {
+  :is(#portfolio, #bell, #left, #right, #heart, #cam, #clothes, #computer, #shelf, #out) {
   display: block;
   position: static;
   width: min(70%, 360px);
