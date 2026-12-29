@@ -12,9 +12,10 @@ const game = $("game"),
   mirror = $("mirror");
 const tall = matchMedia("(orientation:portrait)"),
   reduced = matchMedia("(prefers-reduced-motion:reduce)");
+// 存档键名已去掉 example；读取时兼容旧键，老访客的搭配和唱片不会丢。
 const store = (k, v) => {
   try {
-    localStorage.setItem("peach.example.v1." + k, JSON.stringify(v));
+    localStorage.setItem("peach.v1." + k, JSON.stringify(v));
     return true;
   } catch {
     return false;
@@ -22,7 +23,9 @@ const store = (k, v) => {
 };
 function read(k, init) {
   try {
-    return JSON.parse(localStorage.getItem("peach.example.v1." + k)) ?? init;
+    const raw =
+      localStorage.getItem("peach.v1." + k) ?? localStorage.getItem("peach.example.v1." + k);
+    return JSON.parse(raw) ?? init;
   } catch {
     return init;
   }
@@ -242,7 +245,32 @@ function enableDrag(el, k, i) {
     if (start) clean();
   };
 }
-let loaded = Promise.all(pieces.flat().map((im) => im.decode()))
+// 单张图层加载失败时重试一次；仍失败就用透明占位图，衣柜照常打开。
+async function ensurePiece(k, i) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await pieces[k][i].decode();
+      return;
+    } catch {
+      if (attempt === 0) {
+        const retry = new Image();
+        const src = pieces[k][i].src;
+        retry.src = src.startsWith("data:")
+          ? src
+          : src + (src.includes("?") ? "&" : "?") + "retry=1";
+        pieces[k][i] = retry;
+      }
+    }
+  }
+  const blank = document.createElement("canvas");
+  blank.width = 360;
+  blank.height = 932;
+  const placeholder = new Image();
+  placeholder.src = blank.toDataURL();
+  pieces[k][i] = placeholder;
+  await placeholder.decode().catch(() => {});
+}
+let loaded = Promise.all(pieces.flatMap((row, k) => row.map((_, i) => ensurePiece(k, i))))
   .then(() => {
     ["Hair", "Tops", "Bottoms", "Shoes"].forEach((name, k) => {
       const group = document.createElement("div");
