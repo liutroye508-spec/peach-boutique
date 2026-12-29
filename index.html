@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ffdfed" />
+  <title>Portfolio • Peach Boutique</title>
+  <meta
+    name="description"
+    content="个人作品集。逛千禧年像素换装小店，看拼贴海报、短视频和信息流口播。"
+  />
+  <link rel="stylesheet" href="shop.css" />
+  <main id="game" aria-label="Peach Boutique">
+    <div id="room" class="scene" aria-label="Dressing room" hidden>
+      <template class="scene-art"
+        ><picture
+          ><source media="(orientation: portrait)" srcset="art/room-tall.png" />
+          <img
+            class="art"
+            src="art/room.png"
+            alt="A sunny pink loft with a spiral staircase, a camera, a computer and a clothing rack." /></picture
+      ></template>
+      <button class="figure" id="model" aria-label="Open my closet">
+        <canvas width="360" height="932"></canvas>
+      </button>
+    </div>
+    <div id="shop" class="scene" aria-label="Shopfront">
+      <template class="scene-art"
+        ><picture
+          ><source media="(orientation: portrait)" srcset="art/shop-tall.png" />
+          <img
+            class="art"
+            src="art/shop.png"
+            alt="Peach Boutique. Ring the golden bell by the glass doors to enter." /></picture
+      ></template>
+    </div>
+    <section id="closet" aria-label="My Closet" hidden>
+      <div id="fitting">
+        <div class="platform"></div>
+        <canvas width="360" height="932" id="mirror" aria-label="Current outfit"></canvas>
+      </div>
+      <div class="window" id="cabinet">
+        <div class="bar">
+          <strong>♥ My Closet</strong><small id="serial"></small
+          ><button class="close" id="shut" aria-label="Close closet">×</button>
+        </div>
+        <div id="rack"></div>
+        <div id="controls">
+          <button id="shuffle">Shuffle</button><button id="reset">Reset</button
+          ><button id="save">Save PNG</button><button id="done" class="hot">Done</button>
+        </div>
+      </div>
+    </section>
+    <div id="mini" hidden>
+      <button id="restore" class="window">
+        <span>♥</span>Peach Boutique<small>Click to open</small>
+      </button>
+    </div>
+    <output id="note" role="status" hidden></output>
+  </main>
+  <dialog id="pop" class="window">
+    <div class="bar">
+      <strong id="caption"></strong><button id="dismiss" class="close" aria-label="Close">×</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script src="logic.js"></script>
+  <script src="demo.js"></script>
+  <script src="shop.js"></script>
+</html>
